@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTH 1101 Exam I Study Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #e94560;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0f3460;
+        }
+
+        .stat-value.correct { color: #4ade80; }
+        .stat-value.incorrect { color: #f87171; }
+        .stat-value.current { color: #60a5fa; }
+
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mode-btn.active {
+            background: #e94560;
+        }
+
+        .quiz-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .artwork-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #000;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        .input-group input.correct {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .input-group input.incorrect {
+            border-color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .answer-display {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            padding: 8px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .answer-display.show {
+            display: block;
+        }
+
+        .answer-display.correct {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .answer-display.incorrect {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #d63d56;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .multiple-choice {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .choice-btn {
+            padding: 15px 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .choice-btn:hover:not(.disabled) {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .choice-btn.selected {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.2);
+        }
+
+        .choice-btn.correct {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.2);
+        }
+
+        .choice-btn.incorrect {
+            border-color: #f87171;
+            background: rgba(248, 113, 113, 0.2);
+        }
+
+        .choice-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .flashcard-back {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .flashcard-back.show {
+            display: block;
+        }
+
+        .flashcard-back h3 {
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+
+        .flashcard-back p {
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .flashcard-back .artist {
+            color: #fbbf24;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e94560;
+            transition: width 0.3s;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .keyboard-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .image-counter {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-card {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ARTH 1101 Exam I Study Quiz</h1>
+            <p style="color: #aaa; margin-bottom: 15px;">50 Artworks to Master</p>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-label">Progress</div>
+                    <div class="stat-value current" id="progress">1/50</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Correct</div>
+                    <div class="stat-value correct" id="correct">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Incorrect</div>
+                    <div class="stat-value incorrect" id="incorrect">0</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="flashcard">Flashcards</button>
+                <button class="mode-btn" data-mode="typing">Type Answers</button>
+                <button class="mode-btn" data-mode="multiple">Multiple Choice</button>
+            </div>
+        </header>
+
+        <div class="quiz-card">
+            <div class="image-counter" id="imageCounter"></div>
+            <img id="artworkImage" class="artwork-image" src="" alt="Artwork">
+
+            <!-- Flashcard Mode -->
+            <div id="flashcardMode">
+                <p style="text-align: center; color: #aaa; margin-bottom: 15px;">What is this artwork?</p>
+                <div class="flashcard-back" id="flashcardBack">
+                    <h3 id="fcTitle"></h3>
+                    <p id="fcArtist" class="artist"></p>
+                    <p><strong>Date/Period:</strong> <span id="fcDate"></span></p>
+                    <p><strong>Location:</strong> <span id="fcLocation"></span></p>
+                </div>
+            </div>
+
+            <!-- Typing Mode -->
+            <div id="typingMode" style="display: none;">
+                <div class="input-group" id="artistGroup" style="display: none;">
+                    <label>Artist (if known)</label>
+                    <input type="text" id="artistInput" placeholder="Enter artist name...">
+                    <div class="answer-display" id="artistAnswer"></div>
+                </div>
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" id="titleInput" placeholder="Enter artwork title...">
+                    <div class="answer-display" id="titleAnswer"></div>
+                </div>
+                <div class="input-group">
+                    <label>Date/Time Period</label>
+                    <input type="text" id="dateInput" placeholder="Enter date or period...">
+                    <div class="answer-display" id="dateAnswer"></div>
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" id="locationInput" placeholder="Enter location...">
+                    <div class="answer-display" id="locationAnswer"></div>
+                </div>
+            </div>
+
+            <!-- Multiple Choice Mode -->
+            <div id="multipleMode" style="display: none;">
+                <p style="color: #aaa; margin-bottom: 10px;" id="mcQuestion">What is the title of this artwork?</p>
+                <div class="multiple-choice" id="multipleChoices"></div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" id="showAnswer">Show Answer</button>
+                <button class="btn btn-secondary" id="checkAnswer" style="display: none;">Check Answer</button>
+                <button class="btn btn-primary" id="nextBtn">Next Artwork</button>
+                <button class="btn btn-secondary" id="shuffleBtn">Shuffle</button>
+            </div>
+
+            <p class="keyboard-hint">Keyboard: Space = Show/Next | R = Shuffle | Arrow keys = Cycle images</p>
+        </div>
+    </div>
+
+    <script>
+        // VERIFIED CORRECT IMAGE MAPPINGS
+        const artworks = [
+            {
+                id: 1,
+                images: ["artwork_4.jpeg"],
+                title: "Q'eswachaka (\"Grass Bridge\")",
+                date: "2025",
+                location: "Huinchiri (Peru)",
+                artist: null
+            },
+            {
+                id: 2,
+                images: ["artwork_2.jpeg"],
+                title: "Pebble",
+                date: "Lower Paleolithic (ca. 3 million YA)",
+                location: "Makapansgat (South Africa)",
+                artist: null
+            },
+            {
+                id: 3,
+                images: ["artwork_3.jpeg"],
+                title: "\"Eve's Footprint\"",
+                date: "Middle Paleolithic (ca. 117,000 years BP)",
+                location: "Langebaan Lagoon (South Africa)",
+                artist: null
+            },
+            {
+                id: 4,
+                images: ["artwork_5.jpeg"],
+                title: "Nude woman",
+                date: "Upper Paleolithic (41,000 YA)",
+                location: "Hohle Fels Cave (Germany)",
+                artist: null
+            },
+            {
+                id: 5,
+                images: ["artwork_7.jpeg"],
+                title: "Nude Woman",
+                date: "Upper Paleolithic (ca. 28,000-25,000 BCE)",
+                location: "Willendorf (Austria)",
+                artist: null
+            },
+            {
+                id: 6,
+                images: ["artwork_6.jpeg"],
+                title: "Woman Holding Bison Horn",
+                date: "Upper Paleolithic (25,000-20,000 BCE)",
+                location: "Laussel (France)",
+                artist: null
+            },
+            {
+                id: 7,
+                images: ["artwork_11.jpeg"],
+                title: "Human with feline(?) head",
+                date: "Upper Paleolithic (40,000-35,000 BCE)",
+                location: "Hohlenstein-Stadel (Germany)",
+                artist: null
+            },
+            {
+                id: 8,
+                images: ["artwork_8.jpeg", "artwork_9.jpeg"],
+                title: "Cave of the Hands",
+                date: "Neolithic (7,300 BCE-700 CE)",
+                location: "Santa Cruz (Argentina)",
+                artist: null
+            },
+            {
+                id: 9,
+                images: ["artwork_10.jpeg"],
+                title: "Two bison",
+                date: "Upper Paleolithic (15,000-10,000 BCE)",
+                location: "Le Tuc d'Audoubert (France)",
+                artist: null
+            },
+            {
+                id: 10,
+                images: ["artwork_14.jpeg"],
+                title: "Aerial View of Jericho",
+                date: "Neolithic (8000-7000 BCE)",
+                location: "West Bank (Palestine)",
+                artist: null
+            },
+            {
+                id: 11,
+                images: ["artwork_15.jpeg"],
+                title: "Stonehenge",
+                date: "Neolithic (2550-1600 BCE)",
+                location: "Salisbury Plain (England)",
+                artist: null
+            },
+            {
+                id: 12,
+                images: ["artwork_12.jpeg", "artwork_13.jpeg"],
+                title: "White Temple",
+                date: "Ancient Sumer (ca. 3300 BCE)",
+                location: "Uruk (Iraq)",
+                artist: null
+            },
+            {
+                id: 13,
+                images: ["artwork_16.jpeg"],
+                title: "Presentation of offerings to Inanna",
+                date: "Ancient Sumer (ca. 3300 BCE)",
+                location: "Inanna temple complex at Uruk (Iraq)",
+                artist: null
+            },
+            {
+                id: 14,
+                images: ["artwork_18.jpeg"],
+                title: "Statuettes of Worshippers",
+                date: "Ancient Sumer (ca. 2900-2750 BCE)",
+                location: "From the Square Temple at Eshnunna (Iraq)",
+                artist: null
+            },
+            {
+                id: 15,
+                images: ["artwork_17.jpeg"],
+                title: "Ziggurat",
+                date: "Ancient Sumer (begun ca. 2100 BCE)",
+                location: "Ur (Iraq)",
+                artist: null
+            },
+            {
+                id: 16,
+                images: ["artwork_21.jpeg"],
+                title: "Bull-headed harp",
+                date: "Ancient Sumer (ca. 2550 BCE)",
+                location: "from Puabi (tomb 800)",
+                artist: null
+            },
+            {
+                id: 17,
+                images: ["artwork_19.jpeg", "artwork_22.jpeg"],
+                title: "Head of Akkadian ruler",
+                date: "Akkadian Period (2250-2220 BCE)",
+                location: "From the Temple of Ishtar (Iraq)",
+                artist: null
+            },
+            {
+                id: 18,
+                images: ["artwork_20.jpeg"],
+                title: "Victory stele of Naram-sin",
+                date: "Akkadian Period (2254-2218 BCE)",
+                location: "Found at Susa (Iran)",
+                artist: null
+            },
+            {
+                id: 19,
+                images: ["artwork_24.jpeg"],
+                title: "Gudea standing",
+                date: "Neo-Sumerian Age (3rd Dynasty of Ur; ca. 2100 BCE)",
+                location: "From Girsu (Iraq)",
+                artist: null
+            },
+            {
+                id: 20,
+                images: ["artwork_23.jpeg"],
+                title: "Stele with the laws of Hammurabi",
+                date: "Babylonian Period (ca. 1780 BCE)",
+                location: "Babylon (Iraq)",
+                artist: null
+            },
+            {
+                id: 21,
+                images: ["artwork_25.jpeg"],
+                title: "Ishtar gate",
+                date: "Neo-Babylonian Period (ca. 575 BCE)",
+                location: "Babylon (Iraq)",
+                artist: null
+            },
+            {
+                id: 22,
+                images: ["artwork_26.jpeg"],
+                title: "Palette of King Narmer",
+                date: "Predynastic Egypt (ca. 3000-2920 BCE)",
+                location: "From Hierakonpolis (Egypt)",
+                artist: null
+            },
+            {
+                id: 23,
+                images: ["artwork_27.jpeg"],
+                title: "Stepped pyramid of Djoser",
+                date: "Early Dynastic Egypt (3rd Dynasty, 2630-2611 BCE)",
+                location: "Saqqara (Egypt)",
+                artist: "Imhotep"
+            },
+            {
+                id: 24,
+                images: ["artwork_28.jpeg"],
+                title: "4th Dynasty Pyramids",
+                date: "Old Kingdom Egypt (Menkaure ca. 2520-2494 BCE; Khafre ca. 2520-2494 BCE; Great Pyramid of Khufu ca. 2551-2528 BCE)",
+                location: "Gizeh (Egypt)",
+                artist: null
+            },
+            {
+                id: 25,
+                images: ["artwork_30.jpeg"],
+                title: "Great Sphinx",
+                date: "Old Kingdom Egypt (4th Dynasty; 2520-2494 BCE)",
+                location: "Gizeh (Egypt)",
+                artist: null
+            },
+            {
+                id: 26,
+                images: ["artwork_29.jpeg"],
+                title: "Khafre Enthroned",
+                date: "Old Kingdom Egypt (4th Dynasty, ca. 2520-2494 BCE)",
+                location: "Gizeh (Egypt)",
+                artist: null
+            },
+            {
+                id: 27,
+                images: ["artwork_31.jpeg"],
+                title: "Menkaure and Queen (Khamerernebty?)",
+                date: "Old Kingdom Egypt (4th Dynasty, ca. 2490-2472 BCE)",
+                location: "Gizeh (Egypt)",
+                artist: null
+            },
+            {
+                id: 28,
+                images: ["artwork_34.jpeg"],
+                title: "Seated Scribe",
+                date: "Old Kingdom Egypt (4th Dynasty, ca. 2500 BCE)",
+                location: "From Saqqara (Egypt)",
+                artist: null
+            },
+            {
+                id: 29,
+                images: ["artwork_33.jpeg"],
+                title: "Head of Sensuret III",
+                date: "Middle Kingdom Egypt (12th Dynasty, ca. 1860-1850 BCE)",
+                location: "Egypt",
+                artist: null
+            },
+            {
+                id: 30,
+                images: ["artwork_32.jpeg"],
+                title: "Mortuary Temple of Hatshepsut",
+                date: "New Kingdom Egypt (18th Dynasty, ca. 1473-1458 BCE)",
+                location: "Deir el-Bahri (Egypt)",
+                artist: null
+            },
+            {
+                id: 31,
+                images: ["artwork_35.jpeg"],
+                title: "Hatshepsut with offering jars",
+                date: "New Kingdom Egypt (18th Dynasty, ca. 1473-1458 BCE)",
+                location: "From the upper court of her mortuary temple (Egypt)",
+                artist: null
+            },
+            {
+                id: 32,
+                images: ["artwork_37.jpeg"],
+                title: "King and Queen of Punt and attendants",
+                date: "New Kingdom Egypt (18th Dynasty, ca. 1473-1458 BCE)",
+                location: "From Hatshepsut's mortuary temple (Egypt)",
+                artist: null
+            },
+            {
+                id: 33,
+                images: ["artwork_36.jpeg"],
+                title: "Portrait of Tiye",
+                date: "New Kingdom Egypt (18th Dynasty, ca. 1353-1335 BCE)",
+                location: "Ghurab (Egypt)",
+                artist: null
+            },
+            {
+                id: 34,
+                images: ["artwork_39.jpeg", "artwork_40.jpeg"],
+                title: "Bust of Nefertiti",
+                date: "New Kingdom Egypt (18th Dynasty, ca. 1353-1335 BCE)",
+                location: "Amarna (Egypt)",
+                artist: "Thutmose"
+            },
+            {
+                id: 35,
+                images: ["artwork_41.jpeg"],
+                title: "Akhenaton",
+                date: "Amarna Period of New Kingdom Egypt (18th Dynasty, ca. 1353-1335 BCE)",
+                location: "From the temple of Aton (Karnak, Egypt)",
+                artist: null
+            },
+            {
+                id: 36,
+                images: ["artwork_38.jpeg"],
+                title: "Akhenaton and Nefertiti with three daughters",
+                date: "Amarna Period (Of New Kingdom Egypt; 18th Dynasty, ca. 1353-1335 BCE)",
+                location: "From Amarna (Egypt)",
+                artist: null
+            },
+            {
+                id: 37,
+                images: ["artwork_42.jpeg"],
+                title: "Textile fragment",
+                date: "Coptic Period (700-800 CE)",
+                location: "Egypt",
+                artist: null
+            },
+            {
+                id: 38,
+                images: ["artwork_43.jpeg"],
+                title: "Figurine of a woman",
+                date: "Cycladic Period (2600-2300 BCE)",
+                location: "from Cyclades",
+                artist: null
+            },
+            {
+                id: 39,
+                images: ["artwork_44.jpeg", "artwork_45.jpeg"],
+                title: "Male Harp Player",
+                date: "Cycladic Period (2600-2300 BCE)",
+                location: "Cyclades",
+                artist: null
+            },
+            {
+                id: 40,
+                images: ["artwork_46.jpeg", "artwork_49.jpeg", "artwork_50.jpeg"],
+                title: "Palace of Knossos",
+                date: "Minoan Period (1700-1370 BCE)",
+                location: "Crete",
+                artist: null
+            },
+            {
+                id: 41,
+                images: ["artwork_47.jpeg"],
+                title: "Sarcophagus",
+                date: "Minoan Period (1450-1400 BCE)",
+                location: "Crete",
+                artist: null
+            },
+            {
+                id: 42,
+                images: ["artwork_48.jpeg"],
+                title: "Bull-Leaping",
+                date: "Minoan Period (ca. 1500 BCE)",
+                location: "Palace of Knossos (Crete)",
+                artist: null
+            },
+            {
+                id: 43,
+                images: ["artwork_51.jpeg", "artwork_53.jpeg"],
+                title: "Miniature Ships Fresco",
+                date: "Minoan Period (1650-1625 BCE)",
+                location: "Akrotiri (Room Delta 2; Cyclades)",
+                artist: null
+            },
+            {
+                id: 44,
+                images: ["artwork_52.jpeg"],
+                title: "Kamares ware jar",
+                date: "Minoan Period (1650-1625 BCE)",
+                location: "Crete",
+                artist: null
+            },
+            {
+                id: 45,
+                images: ["artwork_56.jpeg"],
+                title: "Snake Goddess",
+                date: "Minoan Period (ca. 1600 BCE)",
+                location: "Palace of Knossos (Crete)",
+                artist: null
+            },
+            {
+                id: 46,
+                images: ["artwork_57.jpeg", "artwork_58.jpeg"],
+                title: "Lion's Gate",
+                date: "Mycenaean Period (ca. 1300-1250 BCE)",
+                location: "Mycenae (Greece)",
+                artist: null
+            },
+            {
+                id: 47,
+                images: ["artwork_54.jpeg", "artwork_55.jpeg"],
+                title: "Treasury of Atreus",
+                date: "Mycenaean Period (ca. 1300-1250 BCE)",
+                location: "Mycenae (Greece)",
+                artist: null
+            },
+            {
+                id: 48,
+                images: ["artwork_59.jpeg", "artwork_63.jpeg"],
+                title: "Grave Circle A",
+                date: "Mycenaean Period (ca. 1600 BCE)",
+                location: "Mycenae (Greece)",
+                artist: null
+            },
+            {
+                id: 49,
+                images: ["artwork_60.jpeg", "artwork_61.jpeg"],
+                title: "Inlaid dagger blade with lion hunt",
+                date: "Mycenaean Period (ca. 1600-1500 BCE)",
+                location: "From Grave Circle A (Mycenae)",
+                artist: null
+            },
+            {
+                id: 50,
+                images: ["artwork_62.jpeg"],
+                title: "Funerary mask",
+                date: "Mycenaean Period (ca. 1600-1500 BCE)",
+                location: "from Grave Circle A (Mycenae)",
+                artist: null
+            }
+        ];
+
+        let currentIndex = 0;
+        let shuffledArtworks = [...artworks];
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let currentMode = 'flashcard';
+        let answerShown = false;
+        let mcAnswered = false;
+        let currentImageIndex = 0;
+
+        // DOM elements
+        const artworkImage = document.getElementById('artworkImage');
+        const progressEl = document.getElementById('progress');
+        const correctEl = document.getElementById('correct');
+        const incorrectEl = document.getElementById('incorrect');
+        const progressBar = document.getElementById('progressBar');
+        const showAnswerBtn = document.getElementById('showAnswer');
+        const checkAnswerBtn = document.getElementById('checkAnswer');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const imageCounter = document.getElementById('imageCounter');
+
+        // Mode elements
+        const flashcardMode = document.getElementById('flashcardMode');
+        const typingMode = document.getElementById('typingMode');
+        const multipleMode = document.getElementById('multipleMode');
+        const flashcardBack = document.getElementById('flashcardBack');
+
+        // Flashcard elements
+        const fcTitle = document.getElementById('fcTitle');
+        const fcArtist = document.getElementById('fcArtist');
+        const fcDate = document.getElementById('fcDate');
+        const fcLocation = document.getElementById('fcLocation');
+
+        // Typing elements
+        const artistGroup = document.getElementById('artistGroup');
+        const artistInput = document.getElementById('artistInput');
+        const titleInput = document.getElementById('titleInput');
+        const dateInput = document.getElementById('dateInput');
+        const locationInput = document.getElementById('locationInput');
+
+        // Multiple choice elements
+        const mcQuestion = document.getElementById('mcQuestion');
+        const multipleChoices = document.getElementById('multipleChoices');
+
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function updateStats() {
+            progressEl.textContent = `${currentIndex + 1}/${shuffledArtworks.length}`;
+            correctEl.textContent = correctCount;
+            incorrectEl.textContent = incorrectCount;
+            progressBar.style.width = `${((currentIndex + 1) / shuffledArtworks.length) * 100}%`;
+        }
+
+        function updateImageCounter() {
+            const artwork = shuffledArtworks[currentIndex];
+            if (artwork.images.length > 1) {
+                imageCounter.textContent = `Image ${currentImageIndex + 1} of ${artwork.images.length} (click image or use arrow keys to cycle)`;
+                imageCounter.style.display = 'block';
+            } else {
+                imageCounter.style.display = 'none';
+            }
+        }
+
+        function loadArtwork() {
+            const artwork = shuffledArtworks[currentIndex];
+            currentImageIndex = 0;
+            artworkImage.src = `images/${artwork.images[currentImageIndex]}`;
+            answerShown = false;
+            mcAnswered = false;
+
+            // Reset UI
+            flashcardBack.classList.remove('show');
+            showAnswerBtn.style.display = currentMode === 'flashcard' ? 'inline-block' : 'none';
+            checkAnswerBtn.style.display = currentMode === 'typing' ? 'inline-block' : 'none';
+
+            // Clear inputs
+            artistInput.value = '';
+            titleInput.value = '';
+            dateInput.value = '';
+            locationInput.value = '';
+
+            // Reset input styles
+            [artistInput, titleInput, dateInput, locationInput].forEach(input => {
+                input.classList.remove('correct', 'incorrect');
+            });
+
+            // Hide answer displays
+            document.querySelectorAll('.answer-display').forEach(el => {
+                el.classList.remove('show', 'correct', 'incorrect');
+            });
+
+            // Show/hide artist field
+            artistGroup.style.display = artwork.artist ? 'block' : 'none';
+
+            // Update flashcard
+            fcTitle.textContent = artwork.title;
+            fcArtist.textContent = artwork.artist ? `Artist: ${artwork.artist}` : '';
+            fcArtist.style.display = artwork.artist ? 'block' : 'none';
+            fcDate.textContent = artwork.date;
+            fcLocation.textContent = artwork.location;
+
+            // Multiple choice setup
+            if (currentMode === 'multiple') {
+                setupMultipleChoice();
+            }
+
+            updateStats();
+            updateImageCounter();
+        }
+
+        function setupMultipleChoice() {
+            const artwork = shuffledArtworks[currentIndex];
+            const questionTypes = ['title', 'date', 'location'];
+            if (artwork.artist) questionTypes.push('artist');
+
+            const qType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+
+            const questions = {
+                title: 'What is the TITLE of this artwork?',
+                date: 'What is the DATE/TIME PERIOD of this artwork?',
+                location: 'What is the LOCATION of this artwork?',
+                artist: 'Who is the ARTIST of this artwork?'
+            };
+
+            mcQuestion.textContent = questions[qType];
+
+            // Get wrong answers
+            let otherArtworks = shuffledArtworks.filter((a, i) => i !== currentIndex);
+            if (qType === 'artist') {
+                otherArtworks = otherArtworks.filter(a => a.artist);
+            }
+            otherArtworks = shuffle(otherArtworks).slice(0, 3);
+
+            const correctAnswer = artwork[qType];
+            let choices = [correctAnswer, ...otherArtworks.map(a => a[qType])];
+            choices = shuffle(choices);
+
+            multipleChoices.innerHTML = '';
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = choice;
+                btn.dataset.correct = choice === correctAnswer;
+                btn.addEventListener('click', () => handleMultipleChoice(btn, correctAnswer));
+                multipleChoices.appendChild(btn);
+            });
+        }
+
+        function handleMultipleChoice(selectedBtn, correctAnswer) {
+            if (mcAnswered) return;
+            mcAnswered = true;
+
+            const buttons = multipleChoices.querySelectorAll('.choice-btn');
+            buttons.forEach(btn => {
+                btn.classList.add('disabled');
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selectedBtn.dataset.correct === 'true') {
+                correctCount++;
+                selectedBtn.classList.add('selected');
+            } else {
+                incorrectCount++;
+                selectedBtn.classList.add('incorrect');
+            }
+
+            updateStats();
+        }
+
+        function showAnswer() {
+            answerShown = true;
+
+            if (currentMode === 'flashcard') {
+                flashcardBack.classList.add('show');
+                showAnswerBtn.style.display = 'none';
+            }
+        }
+
+        function checkTypingAnswers() {
+            const artwork = shuffledArtworks[currentIndex];
+            let allCorrect = true;
+
+            // Check title
+            const titleCorrect = fuzzyMatch(titleInput.value, artwork.title);
+            titleInput.classList.add(titleCorrect ? 'correct' : 'incorrect');
+            showAnswerFeedback('titleAnswer', artwork.title, titleCorrect);
+            if (!titleCorrect) allCorrect = false;
+
+            // Check date
+            const dateCorrect = fuzzyMatch(dateInput.value, artwork.date);
+            dateInput.classList.add(dateCorrect ? 'correct' : 'incorrect');
+            showAnswerFeedback('dateAnswer', artwork.date, dateCorrect);
+            if (!dateCorrect) allCorrect = false;
+
+            // Check location
+            const locationCorrect = fuzzyMatch(locationInput.value, artwork.location);
+            locationInput.classList.add(locationCorrect ? 'correct' : 'incorrect');
+            showAnswerFeedback('locationAnswer', artwork.location, locationCorrect);
+            if (!locationCorrect) allCorrect = false;
+
+            // Check artist if applicable
+            if (artwork.artist) {
+                const artistCorrect = fuzzyMatch(artistInput.value, artwork.artist);
+                artistInput.classList.add(artistCorrect ? 'correct' : 'incorrect');
+                showAnswerFeedback('artistAnswer', artwork.artist, artistCorrect);
+                if (!artistCorrect) allCorrect = false;
+            }
+
+            if (allCorrect) {
+                correctCount++;
+            } else {
+                incorrectCount++;
+            }
+
+            checkAnswerBtn.style.display = 'none';
+            answerShown = true;
+            updateStats();
+        }
+
+        function showAnswerFeedback(elementId, correctAnswer, isCorrect) {
+            const el = document.getElementById(elementId);
+            el.textContent = isCorrect ? 'Correct!' : `Correct answer: ${correctAnswer}`;
+            el.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+        }
+
+        function fuzzyMatch(input, target) {
+            if (!input.trim()) return false;
+            const normalize = str => str.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const normalizedInput = normalize(input);
+            const normalizedTarget = normalize(target);
+
+            // Check if input contains key parts of target
+            const targetParts = target.toLowerCase().split(/\s+/).filter(p => p.length > 3);
+            const matchedParts = targetParts.filter(part => normalizedInput.includes(normalize(part)));
+
+            return normalizedInput === normalizedTarget ||
+                   normalizedTarget.includes(normalizedInput) ||
+                   matchedParts.length >= Math.ceil(targetParts.length / 2);
+        }
+
+        function nextArtwork() {
+            if (currentMode === 'flashcard' && !answerShown) {
+                showAnswer();
+                return;
+            }
+
+            currentIndex++;
+            if (currentIndex >= shuffledArtworks.length) {
+                currentIndex = 0;
+                shuffledArtworks = shuffle(shuffledArtworks);
+                alert(`Quiz complete! Correct: ${correctCount}, Incorrect: ${incorrectCount}`);
+            }
+            loadArtwork();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+
+            flashcardMode.style.display = mode === 'flashcard' ? 'block' : 'none';
+            typingMode.style.display = mode === 'typing' ? 'block' : 'none';
+            multipleMode.style.display = mode === 'multiple' ? 'block' : 'none';
+
+            showAnswerBtn.style.display = mode === 'flashcard' ? 'inline-block' : 'none';
+            checkAnswerBtn.style.display = mode === 'typing' ? 'inline-block' : 'none';
+
+            loadArtwork();
+        }
+
+        // Event listeners
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => setMode(btn.dataset.mode));
+        });
+
+        showAnswerBtn.addEventListener('click', showAnswer);
+        checkAnswerBtn.addEventListener('click', checkTypingAnswers);
+        nextBtn.addEventListener('click', nextArtwork);
+        shuffleBtn.addEventListener('click', () => {
+            shuffledArtworks = shuffle(shuffledArtworks);
+            currentIndex = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+            loadArtwork();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (currentMode === 'flashcard') {
+                    if (!answerShown) showAnswer();
+                    else nextArtwork();
+                } else {
+                    nextArtwork();
+                }
+            } else if (e.code === 'KeyR') {
+                shuffleBtn.click();
+            } else if (e.code === 'ArrowRight' || e.code === 'ArrowDown') {
+                // Cycle through images for artworks with multiple images
+                const artwork = shuffledArtworks[currentIndex];
+                if (artwork.images.length > 1) {
+                    currentImageIndex = (currentImageIndex + 1) % artwork.images.length;
+                    artworkImage.src = `images/${artwork.images[currentImageIndex]}`;
+                    updateImageCounter();
+                }
+            } else if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') {
+                const artwork = shuffledArtworks[currentIndex];
+                if (artwork.images.length > 1) {
+                    currentImageIndex = (currentImageIndex - 1 + artwork.images.length) % artwork.images.length;
+                    artworkImage.src = `images/${artwork.images[currentImageIndex]}`;
+                    updateImageCounter();
+                }
+            }
+        });
+
+        // Image click to cycle through multiple images
+        artworkImage.addEventListener('click', () => {
+            const artwork = shuffledArtworks[currentIndex];
+            if (artwork.images.length > 1) {
+                currentImageIndex = (currentImageIndex + 1) % artwork.images.length;
+                artworkImage.src = `images/${artwork.images[currentImageIndex]}`;
+                updateImageCounter();
+            }
+        });
+
+        // Initialize
+        shuffledArtworks = shuffle(artworks);
+        loadArtwork();
+    </script>
+</body>
+</html>
